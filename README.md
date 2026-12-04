@@ -31,10 +31,10 @@ flatpak install ./paroles-*.flatpak
 ```bash
 git clone https://github.com/elkhaligy/paroles
 cd paroles
-make install PREFIX=~/.local
+make install PREFIX="$HOME/.local"
 ```
 
-Run `make uninstall PREFIX=~/.local` to remove it.
+Run `make uninstall PREFIX="$HOME/.local"` to remove it.
 
 ## Good to know
 
