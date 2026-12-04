@@ -33,14 +33,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install -y flatpak flatpak-builder xvfb xauth dbus
-      - run: sudo flatpak remote-add --if-not-exists flathub "$FLATHUB"
+      - run: flatpak remote-add --user --if-not-exists flathub "$FLATHUB"
       - run: >
-          sudo flatpak-builder --install --install-deps-from=flathub --disable-rofiles-fuse
+          flatpak-builder --user --install --install-deps-from=flathub
           --repo=repo build "packaging/$ID.yml"
       - run: packaging/smoke.sh flatpak run "$ID"
       - run: |
           mkdir -p dist
-          sudo flatpak build-bundle repo "dist/paroles-$(make -s version).flatpak" "$ID" \
+          flatpak build-bundle repo "dist/paroles-$(make -s version).flatpak" "$ID" \
             --runtime-repo="$FLATHUB"
       - uses: actions/upload-artifact@v7
         with:
