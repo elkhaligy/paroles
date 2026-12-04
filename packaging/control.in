@@ -1,0 +1,11 @@
+Package: paroles
+Version: @version@
+Architecture: all
+Maintainer: elkhaligy <66971290+elkhaligy@users.noreply.github.com>
+Section: sound
+Priority: optional
+Depends: python3 (>= 3.11), python3-gi, gir1.2-gtk-4.0 (>= 4.16), gir1.2-adw-1 (>= 1.6), ca-certificates
+Homepage: https://github.com/elkhaligy/paroles
+Description: Spotify lyrics with English translation
+ Shows the lyrics of the song playing in the Spotify desktop app, in time with
+ the music, with an English translation under each line.

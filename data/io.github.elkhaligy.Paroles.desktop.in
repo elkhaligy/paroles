@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Paroles
+Comment=Spotify lyrics with English translation
+Exec=@bindir@/paroles
+Icon=io.github.elkhaligy.Paroles
+Categories=AudioVideo;Audio;
+Keywords=lyrics;french;spotify;translate;
+StartupNotify=true

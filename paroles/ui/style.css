@@ -1,0 +1,8 @@
+.line { padding: 8px 16px; border-radius: 12px; font-weight: normal; }
+.line .french { font-size: 21px; font-weight: 700; opacity: .6; transition: opacity 200ms; }
+.line .english { font-size: 16px; opacity: .75; transition: opacity 120ms; }
+.line:hover .french, .line:focus-visible .french, .line.active .french,
+.unsynced .french { opacity: 1; }
+.line.active .french { color: var(--accent-color); }
+.hide-english .line .english { opacity: 0; }
+.hide-english .line:hover .english, .hide-english .line:focus-visible .english { opacity: .9; }

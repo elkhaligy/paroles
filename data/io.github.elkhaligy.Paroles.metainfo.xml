@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.elkhaligy.Paroles</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Paroles</name>
+  <summary>Follow song lyrics with English translation</summary>
+  <description>
+    <p>Paroles shows the lyrics of the song playing in the Spotify desktop app, in time with the music, with an English translation under each line. The English stays hidden until you point at a line, so you can try to understand it first. Click a line to play the song from there.</p>
+    <p>Paroles is not affiliated with Spotify. Lyrics come from LRCLIB and translations from Google Translate, so it needs an internet connection.</p>
+  </description>
+  <developer id="io.github.elkhaligy">
+    <name>elkhaligy</name>
+  </developer>
+  <launchable type="desktop-id">io.github.elkhaligy.Paroles.desktop</launchable>
+  <url type="homepage">https://github.com/elkhaligy/paroles</url>
+  <url type="bugtracker">https://github.com/elkhaligy/paroles/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/elkhaligy/paroles/main/docs/screenshot.png</image>
+      <caption>Lyrics with English under each line</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-04">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>
