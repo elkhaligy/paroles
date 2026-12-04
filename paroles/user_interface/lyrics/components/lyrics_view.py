@@ -13,7 +13,8 @@ class LyricsView(Gtk.ScrolledWindow):
     """Shows lyrics and highlights the current line."""
 
     def __init__(self, on_line_selected: Callable[[float], None]):
-        super().__init__(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True)
+        super().__init__(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
+                         vscrollbar_policy=Gtk.PolicyType.EXTERNAL)  # scrolls without a bar
         self._on_line_selected = on_line_selected
         self._lyrics: Lyrics | None = None
         self._line_buttons: list[LyricLineButton] = []

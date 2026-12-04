@@ -1,1 +1,1 @@
-"""The gradient background and the player bar around the app. Uses blocs/playback."""
+"""The current song around the app: cover, title bar and progress. Uses blocs/playback."""

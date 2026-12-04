@@ -1,69 +1,176 @@
+<div align="center">
+
+<img src="data/io.github.elkhaligy.Paroles.svg" width="96" alt="">
+
 # Paroles
 
-Learn French (or any language) from the songs you play. Paroles shows the lyrics of the current song in the Spotify desktop app, in time with the music, with an English translation under each line.
+**Learn a language from the songs you love.**
 
-<img src="docs/screenshot.png" width="400" alt="Paroles showing French lyrics with English under each line">
+Paroles shows the lyrics of the song playing in Spotify, in time with the music, with an English translation under each line.
 
-- The English stays hidden until you point at a line, so you can try to understand it first. The eye button keeps it visible.
-- Click a line to play the song from there.
-- The background takes its colours from the album cover.
-- Songs you have played before load from your computer.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Platform: Linux](https://img.shields.io/badge/platform-Linux-lightgrey.svg)
+![GTK 4 and libadwaita](https://img.shields.io/badge/GTK%204-libadwaita-4a86cf.svg)
 
-No Spotify login or API key is needed.
+[Install](#install) · [Use](#use) · [Questions](#questions) · [Privacy](#privacy) · [Development](#development)
+
+<img src="docs/screenshot.png" width="720" alt="Paroles showing French lyrics with English under each line, in front of the album cover">
+
+</div>
+
+## Features
+
+- **Follows the music.** The current line grows, and the page scrolls along with the song.
+- **Lets you guess first.** The English stays hidden until you point at a line, or you can keep it always visible.
+- **Replays any line.** Click a line to hear it again.
+- **Takes its look from the song.** The album cover sits behind the lyrics, in a gradient of its own colours.
+- **Remembers your songs.** Lyrics and translations you have seen before load from your computer.
+- **Needs no account.** There is no login and no API key.
+
+It was made for learning French, but it translates lyrics from any language Google Translate can detect.
 
 ## Install
 
-Paroles runs on Linux with the Spotify desktop app. There is no release yet, so install it from source. You need Git, Make, Python 3.11, PyGObject, GTK 4.16 and libadwaita 1.6, or newer versions of them.
+You need Linux and the [Spotify desktop app](https://www.spotify.com/download/linux/). Paroles doesn't work with the Spotify website.
+
+There is no ready-made download yet, so you build it from source, which takes one or two commands. First get the code. You need Git and Make for this.
 
 ```bash
-git clone https://github.com/elkhaligy/paroles
+git clone https://github.com/elkhaligy/paroles.git
 cd paroles
 ```
 
-**Ubuntu 25.04 or newer, Debian 13 or newer:** build a package, which also installs what Paroles needs:
+### Debian 13, Ubuntu 25.04, or newer
+
+This builds a package and installs it together with everything it needs:
 
 ```bash
 make deb
 sudo apt install ./dist/paroles_*_all.deb
 ```
 
-**Other distributions:**
+To remove it, run `sudo apt remove paroles`.
+
+### Other distributions
+
+Install these with your package manager first:
+
+| Needed | Version |
+| --- | --- |
+| Python | 3.11 or newer |
+| PyGObject | any recent version |
+| GTK | 4.16 or newer |
+| libadwaita | 1.6 or newer |
+
+Then install Paroles for your user:
 
 ```bash
 make install PREFIX="$HOME/.local"
 ```
 
-Run `make uninstall PREFIX="$HOME/.local"` to remove it.
+To remove it, run `make uninstall PREFIX="$HOME/.local"` in the same folder.
 
-## Good to know
+### Update
 
-- Lyrics come from [LRCLIB](https://lrclib.net), a free library that doesn't have every song. Some songs there have no timing, so they show but don't follow the music.
-- Translations come from a free Google Translate address that is unofficial. Google may limit or change it, and slang is often translated too literally.
-- Song details are sent to LRCLIB and lyrics to Google. Album covers are downloaded from Spotify. Nothing from your Spotify account is sent.
-- Paroles is not affiliated with Spotify, LRCLIB or Google.
+Run `git pull` in the `paroles` folder, then repeat the install commands.
+
+## Use
+
+1. Open Spotify and play a song.
+2. Open **Paroles** from your app menu.
+
+| To | Do this |
+| --- | --- |
+| See the English for one line | Point at the line |
+| Always show the English | Press the eye button |
+| Hear a line again | Click it |
+| Pause or resume | Press the button beside the eye |
+| Read ahead | Scroll. Paroles follows the song again after a few seconds. |
+
+The thin line around the window shows how far the song is.
+
+## Questions
+
+<details>
+<summary><b>It says "No lyrics for this song"</b></summary>
+
+Lyrics come from [LRCLIB](https://lrclib.net), a free library filled by its users, and it doesn't have every song. You can add missing lyrics there.
+
+</details>
+
+<details>
+<summary><b>The lyrics don't follow the music</b></summary>
+
+Some songs on LRCLIB have lyrics without timing. Paroles still shows and translates them, and tells you at the top of the window.
+
+</details>
+
+<details>
+<summary><b>The translation is missing or sounds wrong</b></summary>
+
+Paroles uses a free, unofficial Google Translate address. Google can limit it, so if a translation fails, press "Try again" a little later. It translates slang and wordplay too literally, so treat the English as a hint.
+
+</details>
+
+<details>
+<summary><b>It says "Spotify is closed", but Spotify is open</b></summary>
+
+Paroles only sees the Spotify desktop app on the same computer. It doesn't see Spotify in a browser.
+
+</details>
+
+<details>
+<summary><b>Can it translate into another language?</b></summary>
+
+There is no setting for it yet. You can change `TARGET_LANGUAGE` in [`paroles/main.py`](paroles/main.py) before you install, for example to `"de"` for German. Songs you have already opened keep their old translation until you delete `~/.cache/paroles`.
+
+</details>
+
+## Privacy
+
+Paroles has no accounts, no tracking and no server of its own. It connects to three services:
+
+| Service | What it receives | Why |
+| --- | --- | --- |
+| LRCLIB | The song's title, artist, album and length | To find the lyrics |
+| Google Translate | The text of the lyrics | To translate them |
+| Spotify's image server | A request for the album cover | To show the cover |
+
+Lyrics, translations and covers are saved in `~/.cache/paroles`. You can delete that folder at any time.
 
 ## Development
 
+Paroles is written in Python with GTK 4 and libadwaita, and uses no other libraries.
+
 ```bash
-make run    # start from this folder
+make run    # start it from this folder
 make test   # run the tests
-make deb    # build dist/paroles_VERSION_all.deb
+make deb    # build the Debian package into dist/
 ```
 
-Dependencies point inward, and `tests/test_layers.py` enforces it:
+The code is split into layers, and each one only knows the layers further in. `tests/test_layers.py` checks this.
 
-| Folder | Its one responsibility | May import, besides its own files |
-| --- | --- | --- |
-| `paroles/domain` | What a song and its lyrics are, and which lyrics belong to a song | nothing |
-| `paroles/application` | The steps the app takes, and the interfaces it needs | `domain` |
-| `paroles/blocs` | Turns events into the state of the screen ([BLoC pattern](https://bloclibrary.dev/architecture/)) | `application`, `domain` |
-| `paroles/services` | Spotify, LRCLIB, Google Translate, album covers and the saved songs | `application`, `domain` |
-| `paroles/user_interface` | The window and its components | `blocs`, `domain` |
-| `paroles/main.py` | Chooses the services, creates the blocs and connects everything | everything |
+| Folder | What it does |
+| --- | --- |
+| `paroles/domain` | Defines songs, lyrics and colours, and decides which lyrics belong to a song |
+| `paroles/application` | Holds the steps the app takes, and the interfaces it needs |
+| `paroles/blocs` | Turns events into the state of the screen ([BLoC pattern](https://bloclibrary.dev/architecture/)) |
+| `paroles/services` | Talks to Spotify, LRCLIB, Google Translate and the disk |
+| `paroles/user_interface` | Shows the window and reports what you click |
+| `paroles/main.py` | Creates everything and connects it |
 
-To use another translator, lyrics library or player, write a class with the methods listed in `paroles/application/ports.py` and swap it in `paroles/main.py`.
+To use another translator, lyrics library or music player, write a class with the methods listed in [`paroles/application/ports.py`](paroles/application/ports.py), and swap it in `paroles/main.py`. All the rules for the code are in [`CLAUDE.md`](CLAUDE.md).
 
-To release, update the version in `paroles/__init__.py` and the release list in the metainfo file, then push a matching tag such as `v1.0.1`. GitHub builds the packages and publishes them.
+### Contribute
+
+Found a problem or have an idea? [Open an issue](https://github.com/elkhaligy/paroles/issues). For a problem, include the song, your distribution and what you saw. Before you send a pull request, run `make test` and add a test for new logic.
+
+## Thanks
+
+- [LRCLIB](https://lrclib.net) and the people who add lyrics to it
+- [GTK](https://gtk.org), [libadwaita](https://gnome.pages.gitlab.gnome.org/libadwaita/) and [PyGObject](https://pygobject.gnome.org)
+
+Paroles is not affiliated with Spotify, LRCLIB or Google. Lyrics and album covers belong to their owners.
 
 ## License
 

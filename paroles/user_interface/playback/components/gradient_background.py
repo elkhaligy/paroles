@@ -74,9 +74,7 @@ def _arrange_glows(palette: ColorPalette) -> tuple[Glow, ...]:
 
 
 def _rgba(color: Color, opacity: float) -> Gdk.RGBA:
-    rgba = Gdk.RGBA()
-    rgba.red, rgba.green, rgba.blue, rgba.alpha = color.red, color.green, color.blue, opacity
-    return rgba
+    return Gdk.RGBA(color.red, color.green, color.blue, opacity)
 
 
 def _color_stop(offset: float, color: Color, opacity: float) -> Gsk.ColorStop:

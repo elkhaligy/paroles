@@ -21,8 +21,6 @@ class FadingEdges(Adw.Bin):
 
 
 def _opacity_stop(offset: float, opacity: float) -> Gsk.ColorStop:
-    color = Gdk.RGBA()
-    color.alpha = opacity
     stop = Gsk.ColorStop()
-    stop.offset, stop.color = offset, color
+    stop.offset, stop.color = offset, Gdk.RGBA(0, 0, 0, opacity)
     return stop

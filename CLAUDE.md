@@ -45,10 +45,10 @@ A component sends events to its bloc, and the bloc sends back states.
 | Type | Gets its data from | Reports to | Now |
 | --- | --- | --- | --- |
 | 1. Has a bloc and feeds its children | its bloc | its bloc, with events | `LyricsPage`, `PlaybackFrame` |
-| 2. Only takes input from its parent | its parent | its parent, with callbacks | `LyricsView`, `LyricLineButton`, `FadingEdges`, `MessagePage`, `NoticeBanner`, `GradientBackground`, `PlayerBar`, `TranslationSwitch` |
+| 2. Only takes input from its parent | its parent | its parent, with callbacks | `LyricsView`, `LyricLineButton`, `FadingEdges`, `MessagePage`, `NoticeBanner`, `GradientBackground`, `CoverBackdrop`, `SongHeader`, `ProgressBorder`, `TranslationSwitch` |
 | 3. A child with its own bloc | its bloc, never its parent | its bloc, with events | none yet |
 
-`MainWindow` is layout only: it arranges components and has no bloc. It puts the lyrics page inside `PlaybackFrame`, which draws the gradient behind it and the player bar below it.
+`MainWindow` is layout only: it arranges components and has no bloc. It puts the lyrics page inside `PlaybackFrame`, which draws the gradient and the cover behind it, the title bar above it and the progress line around the window.
 
 The folder shows the type. `user_interface` is grouped by feature, with the same names as `blocs`:
 
@@ -113,13 +113,13 @@ Readability comes first, for folders, files, classes, methods and variables.
 
 ## Look
 
-- The window is always dark. Colours come from the album cover, but `color_palette.py` fixes how light each one is, so white text stays readable on every cover.
-- Nothing moves without a reason. A constantly moving background was tried and removed: it redrew the whole window many times a second and was slow without a working graphics driver.
+- The window is always dark. Colours come from the album cover, but `color_palette.py` fixes how light each one is, so white text stays readable on every cover. The cover itself is darkened by its brightness, in `softened_cover.py`.
+- Nothing moves without a reason. A constantly moving background was tried and removed: it redrew the whole window many times a second and was slow without a working graphics driver. For the same reason, prepare costly drawing once per song, not in `do_snapshot`.
 - Changing the current line must not move other lines. Lines always take the space of the large text, and CSS draws the others smaller.
 
 ## Repository
 
-- The repo is public. Never commit real song lyrics, personal details, keys or local paths. Use invented lyrics in tests and screenshots.
+- The repo is public. Never commit real song lyrics, personal details, keys or local paths. Use invented lyrics in tests. The one exception is `docs/screenshot.png`, which shows a real song by the owner's choice.
 - Commit with the GitHub noreply address already set in this repo.
 - Do not create a release or push a `v*` tag unless asked: a tag publishes a release automatically.
 - The version lives in `paroles/__init__.py`. Add the same version to the metainfo file when releasing.

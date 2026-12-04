@@ -4,6 +4,7 @@ from paroles.application.cover_loader import CoverLoader
 from paroles.application.ports import ServiceUnavailable
 from paroles.domain.album_cover import AlbumCover
 from paroles.domain.color_palette import Color, choose_palette
+from paroles.domain.image_brightness import measure_brightness
 from paroles.domain.track import Track
 
 TRACK = Track("id", "Un", "Moi", cover_url="https://example.org/cover")
@@ -29,10 +30,11 @@ class UnavailableService:
 
 
 class CoverLoaderTests(unittest.TestCase):
-    def test_cover_comes_with_its_palette(self):
+    def test_cover_comes_with_its_colours(self):
         cover = CoverLoader(FakeCoverLibrary(), FakeColorSampler()).load(TRACK)
-        self.assertEqual(
-            cover, AlbumCover(b"https://example.org/cover", choose_palette(COVER_COLORS)))
+        self.assertEqual(cover, AlbumCover(b"https://example.org/cover",
+                                           choose_palette(COVER_COLORS),
+                                           measure_brightness(COVER_COLORS)))
 
     def test_track_without_cover(self):
         loader = CoverLoader(UnavailableService(), UnavailableService())

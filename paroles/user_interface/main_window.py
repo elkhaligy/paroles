@@ -13,10 +13,7 @@ class MainWindow(Adw.ApplicationWindow):
         super().__init__(application=application, title="Paroles",
                          default_width=460, default_height=720)
         self.set_size_request(320, 360)
-        header_bar = Adw.HeaderBar(show_title=False)
-        header_bar.pack_start(
+        playback_frame.place_first_in_header(
             TranslationSwitch(on_switched=lyrics_page.set_translation_always_visible))
-        layout = Adw.ToolbarView(content=lyrics_page, vexpand=True)
-        layout.add_top_bar(header_bar)
-        playback_frame.set_content(layout)
+        playback_frame.set_content(lyrics_page)
         self.set_content(playback_frame)

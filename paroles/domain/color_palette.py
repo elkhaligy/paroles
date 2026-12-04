@@ -23,6 +23,7 @@ class ColorPalette:
     bright: Color
     contrast: Color
     accent: Color
+    light: Color  # stands out on all the others
 
 
 def palette_from_hues(main_hue: float, second_hue: float, third_hue: float,
@@ -35,7 +36,8 @@ def palette_from_hues(main_hue: float, second_hue: float, third_hue: float,
         deep=color(main_hue, 0.40, 0.58),
         bright=color(main_hue, 0.66, 0.75),
         contrast=color(second_hue, 0.34, 0.50),
-        accent=color(third_hue, 0.64, 0.85))
+        accent=color(third_hue, 0.64, 0.85),
+        light=color(third_hue, 0.83, 0.90))
 
 
 # Indigo, green and orange.

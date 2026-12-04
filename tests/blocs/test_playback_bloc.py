@@ -10,7 +10,7 @@ from tests.blocs.fake_player import FakePlayer
 
 SONG = Track("song", "Un", "Moi")
 NEXT_SONG = Track("next song", "Deux", "Moi")
-COVER = AlbumCover(b"image", DEFAULT_PALETTE)
+COVER = AlbumCover(b"image", DEFAULT_PALETTE, brightness=0.5)
 
 
 class FakeCoverLoader:
