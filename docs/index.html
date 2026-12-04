@@ -65,10 +65,18 @@
   <section class="install" id="install">
     <div class="wrap">
       <h2>Install</h2>
-      <p>You need the Spotify desktop app. There is no login and no API key. There’s no ready-made download yet, so you build Paroles from its source code.</p>
+      <p>You need the Spotify desktop app. There is no login and no API key. <a href="https://github.com/elkhaligy/paroles/releases/latest">Download the latest release</a> — the <code>.deb</code> for Debian 13, Ubuntu 25.04 or newer, or the <code>.flatpak</code> where Flatpak is installed. Or build Paroles from its source code, below.</p>
       <div class="recipes">
         <div>
-          <h3>Debian 13, Ubuntu 25.04, or newer</h3>
+          <h3>From the release</h3>
+          <pre tabindex="0"><code># after downloading paroles_*_all.deb
+sudo apt install ./paroles_*_all.deb
+# or, after downloading paroles-*.flatpak
+flatpak install --user ./paroles-*.flatpak</code></pre>
+          <button type="button" class="copy">Copy commands</button>
+        </div>
+        <div>
+          <h3>Debian 13, Ubuntu 25.04, or newer, from source</h3>
           <pre tabindex="0"><code>sudo apt install git make
 git clone https://github.com/elkhaligy/paroles.git
 cd paroles
@@ -77,7 +85,7 @@ sudo apt install ./dist/paroles_*_all.deb</code></pre>
           <button type="button" class="copy">Copy commands</button>
         </div>
         <div>
-          <h3>Other distributions</h3>
+          <h3>Other distributions, from source</h3>
           <pre tabindex="0"><code>git clone https://github.com/elkhaligy/paroles.git
 cd paroles
 make install PREFIX="$HOME/.local"</code></pre>

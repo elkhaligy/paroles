@@ -33,14 +33,27 @@ It was made for learning French, but it translates lyrics from any language Goog
 
 You need Linux and the [Spotify desktop app](https://www.spotify.com/download/linux/). Paroles doesn't work with the Spotify website.
 
-There is no ready-made download yet, so you build it from source, which takes one or two commands. First get the code. You need Git and Make for this.
+### Download
+
+[The latest release](https://github.com/elkhaligy/paroles/releases/latest) has a file for each way of installing. Download the one for your system, then run the command beside it in the folder you downloaded to.
+
+| Your system | File | Install |
+| --- | --- | --- |
+| Debian 13, Ubuntu 25.04, or newer | `paroles_*_all.deb` | `sudo apt install ./paroles_*_all.deb` |
+| Any distribution with Flatpak | `paroles-*.flatpak` | `flatpak install --user ./paroles-*.flatpak` |
+
+To remove Paroles, run `sudo apt remove paroles`, or `flatpak uninstall io.github.elkhaligy.Paroles`.
+
+### From source
+
+Building it takes one or two commands. First get the code. You need Git and Make for this.
 
 ```bash
 git clone https://github.com/elkhaligy/paroles.git
 cd paroles
 ```
 
-### Debian 13, Ubuntu 25.04, or newer
+#### Debian 13, Ubuntu 25.04, or newer
 
 This builds a package and installs it together with everything it needs:
 
@@ -51,7 +64,7 @@ sudo apt install ./dist/paroles_*_all.deb
 
 To remove it, run `sudo apt remove paroles`.
 
-### Other distributions
+#### Other distributions
 
 Install these with your package manager first:
 
@@ -72,7 +85,7 @@ To remove it, run `make uninstall PREFIX="$HOME/.local"` in the same folder.
 
 ### Update
 
-Run `git pull` in the `paroles` folder, then repeat the install commands.
+Download the new release and install it the same way. If you built it from source, run `git pull` in the `paroles` folder, then repeat the install commands.
 
 ## Use
 
