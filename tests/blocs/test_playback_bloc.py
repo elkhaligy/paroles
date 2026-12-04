@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 
 from paroles.blocs.playback.playback_bloc import PlaybackBloc
 from paroles.blocs.playback.playback_events import PlaybackToggled, PositionChanged
@@ -6,6 +7,7 @@ from paroles.blocs.playback.playback_state import PlaybackState
 from paroles.domain.album_cover import AlbumCover
 from paroles.domain.color_palette import DEFAULT_PALETTE
 from paroles.domain.track import Track
+from paroles.services.playback_service import PlaybackService
 from tests.blocs.fake_player import FakePlayer
 
 SONG = Track("song", "Un", "Moi")
@@ -30,7 +32,7 @@ class PlaybackBlocTests(unittest.TestCase):
     def setUp(self):
         self.player = FakePlayer()
         self.cover_loader = FakeCoverLoader()
-        self.bloc = PlaybackBloc(self.player, self.cover_loader)
+        self.bloc = PlaybackBloc(PlaybackService(self.player), self.cover_loader)
         self.states = []
         self.bloc.subscribe(self.states.append)
 
@@ -80,3 +82,15 @@ class PlaybackBlocTests(unittest.TestCase):
         self.assertEqual(self.bloc.state.elapsed_seconds, 6)
         self.player.change(current_track=NEXT_SONG)
         self.assertEqual(self.bloc.state.elapsed_seconds, 0)
+
+    def test_the_same_song_with_a_new_cover_address_keeps_its_time(self):
+        self.player.change(current_track=SONG)
+        self.bloc.add(PositionChanged(30.0))
+        self.player.change(current_track=replace(SONG, cover_url="https://example.test/cover.jpg"))
+        self.assertEqual(self.bloc.state.elapsed_seconds, 30)
+
+    def test_a_new_cover_address_loads_the_cover_again(self):
+        self.player.change(current_track=SONG)
+        self.player.change(current_track=replace(SONG, cover_url="https://example.test/cover.jpg"))
+        self.assertEqual([track.cover_url for track in self.cover_loader.started_tracks],
+                         ["", "https://example.test/cover.jpg"])

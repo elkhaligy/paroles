@@ -1,6 +1,6 @@
-"""Dependencies point inward: user_interface -> blocs -> application -> domain.
+"""Dependencies point inward: user_interface -> blocs -> services -> domain.
 
-Services sit at the edge as well, and fulfil the interfaces in application.
+Repositories sit at the edge as well, and fulfil the interfaces in services.
 """
 import ast
 import unittest
@@ -9,9 +9,9 @@ from pathlib import Path
 PACKAGE_FOLDER = Path(__file__).parent.parent / "paroles"
 ALLOWED_LAYERS = {
     "domain": {"domain"},
-    "application": {"application", "domain"},
-    "services": {"services", "application", "domain"},
-    "blocs": {"blocs", "application", "domain"},
+    "services": {"services", "domain"},
+    "repositories": {"repositories", "services", "domain"},
+    "blocs": {"blocs", "services", "domain"},
     "user_interface": {"user_interface", "blocs", "domain"},
 }
 OUTSIDE_WORLD = {"gi", "urllib", "http", "socket", "json", "os", "pathlib", "subprocess",

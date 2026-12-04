@@ -1,8 +1,8 @@
 import unittest
 
-from paroles.application.lyrics_loader import LyricsLoader
-from paroles.application.loading_update import LoadingStep
-from paroles.application.ports import ServiceUnavailable
+from paroles.services.lyrics_loader import LyricsLoader
+from paroles.services.loading_update import LoadingStep
+from paroles.services.ports import ServiceUnavailable
 from paroles.domain.lyrics import LyricLine, Lyrics
 from paroles.domain.track import Track
 

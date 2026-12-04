@@ -1,6 +1,6 @@
 from collections.abc import Iterator
 
-from paroles.application.ports import TextTranslator
+from paroles.services.ports import TextTranslator
 from paroles.domain.lyrics import Lyrics
 from paroles.domain.text_comparison import comparable_text
 

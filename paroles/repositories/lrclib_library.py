@@ -1,8 +1,8 @@
 from paroles.domain.lyrics import LyricLine, Lyrics
 from paroles.domain.song_matching import LyricsCandidate
 from paroles.domain.track import Track
-from paroles.services.json_request import request_json
-from paroles.services.lrc_parser import parse_lrc
+from paroles.repositories.json_request import request_json
+from paroles.repositories.lrc_parser import parse_lrc
 
 API_URL = "https://lrclib.net/api"
 NOT_FOUND_CODES = (400, 404)

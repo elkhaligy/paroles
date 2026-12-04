@@ -1,6 +1,6 @@
 import unittest
 
-from paroles.application.latest_background_task import LatestBackgroundTask
+from paroles.services.latest_background_task import LatestBackgroundTask
 
 
 class LatestBackgroundTaskTests(unittest.TestCase):

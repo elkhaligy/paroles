@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from paroles.application.loading_update import LoadingUpdate
+from paroles.services.loading_update import LoadingUpdate
 from paroles.domain.track import Track
 
 

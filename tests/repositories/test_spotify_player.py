@@ -1,8 +1,8 @@
 import unittest
 
 from paroles.domain.track import Track
-from paroles.services.playback_clock import PlaybackClock
-from paroles.services.spotify_player import track_from_metadata
+from paroles.repositories.playback_clock import PlaybackClock
+from paroles.repositories.spotify_player import track_from_metadata
 
 
 class TrackFromMetadataTests(unittest.TestCase):

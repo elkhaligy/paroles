@@ -1,9 +1,9 @@
 import unittest
 from unittest.mock import patch
 
-from paroles.application.ports import ServiceUnavailable, TranslatedText
-from paroles.services import google_text_translator
-from paroles.services.google_text_translator import GoogleTextTranslator
+from paroles.services.ports import ServiceUnavailable, TranslatedText
+from paroles.repositories import google_text_translator
+from paroles.repositories.google_text_translator import GoogleTextTranslator
 
 
 def translate_with_answer(answer):

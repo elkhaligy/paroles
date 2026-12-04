@@ -1,7 +1,7 @@
 import unittest
 
-from paroles.application.lyrics_translator import MAX_BATCH_CHARACTERS, LyricsTranslator
-from paroles.application.ports import TranslatedText
+from paroles.services.lyrics_translator import MAX_BATCH_CHARACTERS, LyricsTranslator
+from paroles.services.ports import TranslatedText
 from paroles.domain.lyrics import LyricLine, Lyrics
 
 

@@ -1,8 +1,8 @@
 import json
 import urllib.parse
 
-from paroles.application.ports import ServiceUnavailable
-from paroles.services.web_request import request_bytes
+from paroles.services.ports import ServiceUnavailable
+from paroles.repositories.web_request import request_bytes
 
 
 def request_json(url: str, query: dict, form: dict | None = None,

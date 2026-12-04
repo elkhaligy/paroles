@@ -1,5 +1,5 @@
-from paroles.application.ports import ServiceUnavailable, TranslatedText
-from paroles.services.json_request import request_json
+from paroles.services.ports import ServiceUnavailable, TranslatedText
+from paroles.repositories.json_request import request_json
 
 # Free and needs no key, but unofficial: Google may change or limit it.
 TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"

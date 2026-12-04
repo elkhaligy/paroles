@@ -11,20 +11,21 @@ A Linux desktop app (Python, GTK 4, libadwaita) that shows synced Spotify lyrics
 
 ## Architecture
 
-Dependencies point inward: `user_interface` → `blocs` → `application` → `domain`. `services` sits at the edge too, and fulfils the interfaces in `application`. `tests/test_layers.py` checks the imports; if it fails, fix the code, don't loosen the test.
+Dependencies point inward: `user_interface` → `blocs` → `services` → `domain`. `repositories` sits at the edge too, and fulfils the interfaces in `services`. `tests/test_layers.py` checks the imports; if it fails, fix the code, don't loosen the test.
 
 | Layer | Its one responsibility | May import, besides its own files |
 | --- | --- | --- |
 | `domain` | What a song and its lyrics are, and which lyrics belong to a song | nothing |
-| `application` | The steps the app takes, and the interfaces it needs (`ports.py`) | `domain` |
-| `blocs` | Turns events into the state of the screen | `application`, `domain` |
-| `services` | One class per outside service, each fulfilling an interface from `ports.py` | `application`, `domain` |
+| `services` | The steps the app takes, and the interfaces it needs (`ports.py`) | `domain` |
+| `blocs` | Turns events into the state of the screen | `services`, `domain` |
+| `repositories` | One class per outside provider, local or an api, each fulfilling an interface from `ports.py` | `services`, `domain` |
 | `user_interface` | What the user sees and clicks, and all user-facing text | `blocs`, `domain` |
-| `main.py` | Chooses the services, creates the blocs and connects everything | everything |
+| `main.py` | Chooses the repositories, creates the blocs and connects everything | everything |
 
-- `domain`, `application` and `blocs` never use GTK, the network, the disk, threads or the clock. They receive what they need.
-- Names and formats from an outside service (LRCLIB fields, Spotify ids, LRC text) stay in its file in `services`. Convert them to `domain` types there.
-- Services turn their failures into `ServiceUnavailable`. Storage is the exception: it never fails, it only has nothing stored.
+- `domain`, `services` and `blocs` never use GTK, the network, the disk, threads or the clock. They receive what they need.
+- A bloc uses services. Services use repositories. A repository is local or an api, and only `services` and `main.py` import one.
+- Names and formats from an outside service (LRCLIB fields, Spotify ids, LRC text) stay in its file in `repositories`. Convert them to `domain` types there.
+- Repositories turn their failures into `ServiceUnavailable`. Storage is the exception: it never fails, it only has nothing stored.
 - Work that can block runs in the background. Widgets change only on the main thread.
 - Results for a song that is no longer playing must be dropped.
 
@@ -36,7 +37,7 @@ A component sends events to its bloc, and the bloc sends back states.
 - Events say what happened, in the past tense: `LineSelected`, `TrackChanged`. Each carries the data needed to handle it.
 - A state is complete: it describes everything its component shows, without needing an earlier state.
 - All events are handled in the bloc's `_handle_event`. Changes from the player and the loader arrive as events too.
-- Blocs don't know each other. They listen to the same `MusicPlayer`.
+- Blocs don't know each other. They listen to the same `PlaybackService`.
 - `main.py` creates each bloc and gives it only to the component that owns it.
 - Blocs run on the main thread only.
 
@@ -100,7 +101,7 @@ Readability comes first, for folders, files, classes, methods and variables.
 
 ## Tests
 
-- Tests never use the network or the real Spotify. Use fakes, as in `tests/application`.
+- Tests never use the network or the real Spotify. Use fakes, as in `tests/services`.
 - New logic outside `user_interface` needs a test, in the matching folder under `tests`. Test a bloc by adding events and checking its state. A bug fix starts with a test that fails.
 - Check UI changes in the running app, with a colourful, a white and a black-and-white cover.
 

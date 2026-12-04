@@ -2,8 +2,8 @@ import sys
 from hashlib import sha256
 from pathlib import Path
 
-from paroles.application.ports import ServiceUnavailable
-from paroles.services.web_request import request_bytes
+from paroles.services.ports import ServiceUnavailable
+from paroles.repositories.web_request import request_bytes
 
 
 class SpotifyCoverLibrary:

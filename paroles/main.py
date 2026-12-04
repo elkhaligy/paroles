@@ -1,4 +1,4 @@
-"""Starts the app. The only file that chooses which service fulfils each interface."""
+"""Starts the app. The only file that chooses which repository fulfils each interface."""
 import sys
 import threading
 import time
@@ -11,24 +11,25 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, GLib, Gtk  # noqa: E402
 
 from paroles import APP_ID, __version__  # noqa: E402
-from paroles.application.background_cover_loader import BackgroundCoverLoader  # noqa: E402
-from paroles.application.background_lyrics_loader import BackgroundLyricsLoader  # noqa: E402
-from paroles.application.cover_loader import CoverLoader  # noqa: E402
-from paroles.application.latest_background_task import LatestBackgroundTask  # noqa: E402
-from paroles.application.lyrics_finder import LyricsFinder  # noqa: E402
-from paroles.application.lyrics_loader import LyricsLoader  # noqa: E402
-from paroles.application.lyrics_translator import LyricsTranslator  # noqa: E402
+from paroles.services.background_cover_loader import BackgroundCoverLoader  # noqa: E402
+from paroles.services.background_lyrics_loader import BackgroundLyricsLoader  # noqa: E402
+from paroles.services.cover_loader import CoverLoader  # noqa: E402
+from paroles.services.latest_background_task import LatestBackgroundTask  # noqa: E402
+from paroles.services.lyrics_finder import LyricsFinder  # noqa: E402
+from paroles.services.lyrics_loader import LyricsLoader  # noqa: E402
+from paroles.services.lyrics_translator import LyricsTranslator  # noqa: E402
+from paroles.services.playback_service import PlaybackService  # noqa: E402
 from paroles.blocs.lyrics.lyrics_bloc import LyricsBloc  # noqa: E402
 from paroles.blocs.lyrics import lyrics_events  # noqa: E402
 from paroles.blocs.playback import playback_events  # noqa: E402
 from paroles.blocs.playback.playback_bloc import PlaybackBloc  # noqa: E402
-from paroles.services.gdk_image_color_sampler import GdkImageColorSampler  # noqa: E402
-from paroles.services.google_text_translator import GoogleTextTranslator  # noqa: E402
-from paroles.services.lrclib_library import LrclibLibrary  # noqa: E402
-from paroles.services.lyrics_file_storage import (LyricsFileStorage,  # noqa: E402
+from paroles.repositories.gdk_image_color_sampler import GdkImageColorSampler  # noqa: E402
+from paroles.repositories.google_text_translator import GoogleTextTranslator  # noqa: E402
+from paroles.repositories.lrclib_library import LrclibLibrary  # noqa: E402
+from paroles.repositories.lyrics_file_storage import (LyricsFileStorage,  # noqa: E402
                                                   default_storage_folder)
-from paroles.services.spotify_cover_library import SpotifyCoverLibrary  # noqa: E402
-from paroles.services.spotify_player import SpotifyPlayer  # noqa: E402
+from paroles.repositories.spotify_cover_library import SpotifyCoverLibrary  # noqa: E402
+from paroles.repositories.spotify_player import SpotifyPlayer  # noqa: E402
 from paroles.user_interface.lyrics.lyrics_page import LyricsPage  # noqa: E402
 from paroles.user_interface.main_window import MainWindow  # noqa: E402
 from paroles.user_interface.playback.playback_frame import PlaybackFrame  # noqa: E402
@@ -57,10 +58,10 @@ class ParolesApplication(Adw.Application):
 
 
 def create_main_window(application: Adw.Application) -> MainWindow:
-    player = SpotifyPlayer()
-    playback_bloc = PlaybackBloc(player, create_cover_loader())
-    lyrics_bloc = LyricsBloc(player, create_lyrics_loader())
-    report_position_regularly(player, playback_bloc, lyrics_bloc)
+    playback = PlaybackService(SpotifyPlayer())
+    playback_bloc = PlaybackBloc(playback, create_cover_loader())
+    lyrics_bloc = LyricsBloc(playback, create_lyrics_loader())
+    report_position_regularly(playback, playback_bloc, lyrics_bloc)
     return MainWindow(application, PlaybackFrame(playback_bloc), LyricsPage(lyrics_bloc))
 
 
@@ -82,10 +83,10 @@ def create_cover_loader() -> BackgroundCoverLoader:
         loader, LatestBackgroundTask(run_in_background, run_on_main_thread))
 
 
-def report_position_regularly(player: SpotifyPlayer, playback_bloc: PlaybackBloc,
+def report_position_regularly(playback: PlaybackService, playback_bloc: PlaybackBloc,
                               lyrics_bloc: LyricsBloc) -> None:
     def report_position():
-        position_seconds = player.position_seconds
+        position_seconds = playback.position_seconds
         playback_bloc.add(playback_events.PositionChanged(position_seconds))
         lyrics_bloc.add(lyrics_events.PositionChanged(position_seconds))
         return GLib.SOURCE_CONTINUE

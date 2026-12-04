@@ -1,9 +1,9 @@
 from collections.abc import Iterator
 
-from paroles.application.lyrics_finder import LyricsFinder
-from paroles.application.lyrics_translator import LyricsTranslator
-from paroles.application.loading_update import LoadingStep, LoadingUpdate
-from paroles.application.ports import LyricsStorage, ServiceUnavailable
+from paroles.services.lyrics_finder import LyricsFinder
+from paroles.services.lyrics_translator import LyricsTranslator
+from paroles.services.loading_update import LoadingStep, LoadingUpdate
+from paroles.services.ports import LyricsStorage, ServiceUnavailable
 from paroles.domain.track import Track
 
 

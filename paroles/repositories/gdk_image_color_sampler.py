@@ -1,6 +1,6 @@
 from gi.repository import Gdk, GLib
 
-from paroles.application.ports import ServiceUnavailable
+from paroles.services.ports import ServiceUnavailable
 from paroles.domain.color_palette import Color
 
 SAMPLES_PER_SIDE = 40

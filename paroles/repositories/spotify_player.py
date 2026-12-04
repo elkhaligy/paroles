@@ -3,7 +3,7 @@ from collections.abc import Callable
 from gi.repository import Gio, GLib
 
 from paroles.domain.track import Track
-from paroles.services.playback_clock import PlaybackClock
+from paroles.repositories.playback_clock import PlaybackClock
 
 # MPRIS is the standard way for Linux apps to see and control a media player.
 BUS_NAME = "org.mpris.MediaPlayer2.spotify"

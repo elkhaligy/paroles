@@ -1,8 +1,8 @@
 from dataclasses import replace
 
-from paroles.application.background_lyrics_loader import BackgroundLyricsLoader
-from paroles.application.loading_update import LoadingStep, LoadingUpdate
-from paroles.application.ports import MusicPlayer
+from paroles.services.background_lyrics_loader import BackgroundLyricsLoader
+from paroles.services.loading_update import LoadingStep, LoadingUpdate
+from paroles.services.playback_service import PlaybackService
 from paroles.blocs.bloc import Bloc
 from paroles.blocs.lyrics.lyrics_events import (LineSelected, LyricsEvent, LyricsUpdated,
                                          PositionChanged, RetryRequested, TrackChanged)
@@ -20,21 +20,22 @@ _STATUS_WITHOUT_LYRICS = {
 class LyricsBloc(Bloc[LyricsEvent, LyricsState]):
     """Keeps the lyrics and the current line matched to the song that is playing."""
 
-    def __init__(self, player: MusicPlayer, background_loader: BackgroundLyricsLoader):
+    def __init__(self, playback: PlaybackService, background_loader: BackgroundLyricsLoader):
         super().__init__(LyricsState(LyricsStatus.PLAYER_CLOSED))
-        self._player = player
+        self._playback = playback
         self._background_loader = background_loader
         self._track: Track | None = None
-        player.subscribe(self._report_track)
+        self._position_seconds = 0.0  # arrives as PositionChanged, never read from the player
+        playback.subscribe(self._report_track)
         self._report_track()
 
     def _report_track(self) -> None:
-        self.add(TrackChanged(self._player.current_track, self._player.is_running))
+        self.add(TrackChanged(self._playback.current_track, self._playback.is_running))
 
     def _handle_event(self, event: LyricsEvent) -> None:
         match event:
             case LineSelected(start_seconds):
-                self._player.play_from(start_seconds)
+                self._playback.play_from(start_seconds)
             case RetryRequested():
                 self._load_lyrics()
             case TrackChanged(track, is_player_running):
@@ -67,10 +68,11 @@ class LyricsBloc(Bloc[LyricsEvent, LyricsState]):
         self._emit(LyricsState(
             LyricsStatus.READY,
             update.lyrics,
-            current_line_index=update.lyrics.line_index_at(self._player.position_seconds),
+            current_line_index=update.lyrics.line_index_at(self._position_seconds),
             has_translation_failed=update.step is LoadingStep.TRANSLATION_FAILED))
 
     def _handle_position(self, position_seconds: float) -> None:
+        self._position_seconds = position_seconds
         lyrics: Lyrics | None = self.state.lyrics
         if lyrics:
             self._emit(replace(self.state,

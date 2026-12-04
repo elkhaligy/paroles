@@ -2,7 +2,7 @@ import urllib.error
 import urllib.request
 
 from paroles import __version__
-from paroles.application.ports import ServiceUnavailable
+from paroles.services.ports import ServiceUnavailable
 
 TIMEOUT_SECONDS = 20
 MAX_ANSWER_BYTES = 10_000_000

@@ -1,4 +1,4 @@
-from paroles.application.ports import CoverLibrary, ImageColorSampler, ServiceUnavailable
+from paroles.services.ports import CoverLibrary, ImageColorSampler, ServiceUnavailable
 from paroles.domain.album_cover import AlbumCover
 from paroles.domain.color_palette import choose_palette
 from paroles.domain.image_brightness import measure_brightness

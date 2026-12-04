@@ -153,13 +153,13 @@ The code is split into layers, and each one only knows the layers further in. `t
 | Folder | What it does |
 | --- | --- |
 | `paroles/domain` | Defines songs, lyrics and colours, and decides which lyrics belong to a song |
-| `paroles/application` | Holds the steps the app takes, and the interfaces it needs |
+| `paroles/services` | Holds the steps the app takes, and the interfaces it needs |
 | `paroles/blocs` | Turns events into the state of the screen ([BLoC pattern](https://bloclibrary.dev/architecture/)) |
-| `paroles/services` | Talks to Spotify, LRCLIB, Google Translate and the disk |
+| `paroles/repositories` | Talks to Spotify, LRCLIB, Google Translate and the disk |
 | `paroles/user_interface` | Shows the window and reports what you click |
 | `paroles/main.py` | Creates everything and connects it |
 
-To use another translator, lyrics library or music player, write a class with the methods listed in [`paroles/application/ports.py`](paroles/application/ports.py), and swap it in `paroles/main.py`. All the rules for the code are in [`CLAUDE.md`](CLAUDE.md).
+To use another translator, lyrics library or music player, write a class with the methods listed in [`paroles/services/ports.py`](paroles/services/ports.py), and swap it in `paroles/main.py`. All the rules for the code are in [`CLAUDE.md`](CLAUDE.md).
 
 ### Contribute
 

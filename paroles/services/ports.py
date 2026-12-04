@@ -1,4 +1,4 @@
-"""What the app needs from the outside world. The services layer provides it."""
+"""What the app needs from the outside world. The repositories layer provides it."""
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Protocol

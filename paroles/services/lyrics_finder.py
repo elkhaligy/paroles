@@ -1,4 +1,4 @@
-from paroles.application.ports import LyricsLibrary
+from paroles.services.ports import LyricsLibrary
 from paroles.domain.lyrics import Lyrics
 from paroles.domain.song_matching import (choose_best_lyrics, remove_version_from_title,
                                           usable_lyrics)

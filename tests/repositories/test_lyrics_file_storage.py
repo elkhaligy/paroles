@@ -4,7 +4,7 @@ from pathlib import Path
 
 from paroles.domain.lyrics import LyricLine, Lyrics
 from paroles.domain.track import Track
-from paroles.services.lyrics_file_storage import LyricsFileStorage
+from paroles.repositories.lyrics_file_storage import LyricsFileStorage
 
 TRACK = Track("/com/spotify/track/a", "Un", "Moi")
 LYRICS = Lyrics((LyricLine("été", 1.5, "summer"), LyricLine("")), is_translated=True)

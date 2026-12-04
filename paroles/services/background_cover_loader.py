@@ -1,7 +1,7 @@
 from collections.abc import Callable, Iterator
 
-from paroles.application.cover_loader import CoverLoader
-from paroles.application.latest_background_task import LatestBackgroundTask
+from paroles.services.cover_loader import CoverLoader
+from paroles.services.latest_background_task import LatestBackgroundTask
 from paroles.domain.album_cover import AlbumCover
 from paroles.domain.track import Track
 

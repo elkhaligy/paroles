@@ -1,12 +1,13 @@
 import unittest
 
-from paroles.application.loading_update import LoadingStep, LoadingUpdate
+from paroles.services.loading_update import LoadingStep, LoadingUpdate
 from paroles.blocs.lyrics.lyrics_bloc import LyricsBloc
 from paroles.blocs.lyrics.lyrics_events import (LineSelected, LyricsUpdated, PositionChanged,
                                          RetryRequested)
 from paroles.blocs.lyrics.lyrics_state import LyricsState, LyricsStatus
 from paroles.domain.lyrics import LyricLine, Lyrics
 from paroles.domain.track import Track
+from paroles.services.playback_service import PlaybackService
 from tests.blocs.fake_player import FakePlayer
 
 SONG = Track("song", "Un", "Moi")
@@ -32,7 +33,7 @@ class FakeBackgroundLoader:
 class LyricsBlocTests(unittest.TestCase):
     def setUp(self):
         self.player, self.loader = FakePlayer(), FakeBackgroundLoader()
-        self.bloc = LyricsBloc(self.player, self.loader)
+        self.bloc = LyricsBloc(PlaybackService(self.player), self.loader)
 
     def finish_step(self, step, lyrics=None):
         self.bloc.add(LyricsUpdated(LoadingUpdate(step, lyrics)))
@@ -69,9 +70,16 @@ class LyricsBlocTests(unittest.TestCase):
         self.assertEqual(self.bloc.state, LyricsState(LyricsStatus.LIBRARY_UNAVAILABLE))
 
     def test_lyrics_found_mid_song_start_at_the_current_line(self):
-        self.player.change(current_track=SONG, position_seconds=12)
+        self.player.change(current_track=SONG)
+        self.bloc.add(PositionChanged(12))
         self.finish_step(LoadingStep.FOUND, LYRICS)
         self.assertEqual(self.bloc.state, LyricsState(LyricsStatus.READY, LYRICS, 1))
+
+    def test_the_position_comes_from_events_not_from_the_player(self):
+        self.player.change(current_track=SONG, position_seconds=12)
+        self.bloc.add(PositionChanged(6))
+        self.finish_step(LoadingStep.FOUND, LYRICS)
+        self.assertEqual(self.bloc.state.current_line_index, 0)
 
     def test_failed_translation_keeps_the_lyrics_and_can_be_retried(self):
         self.player.change(current_track=SONG)

@@ -3,11 +3,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from paroles.application.ports import ServiceUnavailable
-from paroles.services.spotify_cover_library import SpotifyCoverLibrary
+from paroles.services.ports import ServiceUnavailable
+from paroles.repositories.spotify_cover_library import SpotifyCoverLibrary
 
 COVER_URL = "https://example.org/cover"
-REQUEST = "paroles.services.spotify_cover_library.request_bytes"
+REQUEST = "paroles.repositories.spotify_cover_library.request_bytes"
 
 
 class SpotifyCoverLibraryTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 import unittest
 
-from paroles.application.background_lyrics_loader import BackgroundLyricsLoader
-from paroles.application.latest_background_task import LatestBackgroundTask
-from paroles.application.loading_update import LoadingStep, LoadingUpdate
+from paroles.services.background_lyrics_loader import BackgroundLyricsLoader
+from paroles.services.latest_background_task import LatestBackgroundTask
+from paroles.services.loading_update import LoadingStep, LoadingUpdate
 from paroles.domain.track import Track
 
 TRACK = Track("id", "Un", "Moi")

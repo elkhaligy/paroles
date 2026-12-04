@@ -1,8 +1,8 @@
 from collections.abc import Callable
 
-from paroles.application.latest_background_task import LatestBackgroundTask
-from paroles.application.loading_update import LoadingStep, LoadingUpdate
-from paroles.application.lyrics_loader import LyricsLoader
+from paroles.services.latest_background_task import LatestBackgroundTask
+from paroles.services.loading_update import LoadingStep, LoadingUpdate
+from paroles.services.lyrics_loader import LyricsLoader
 from paroles.domain.track import Track
 
 

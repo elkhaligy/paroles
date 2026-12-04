@@ -3,9 +3,9 @@ from unittest.mock import patch
 
 from paroles.domain.lyrics import LyricLine
 from paroles.domain.track import Track
-from paroles.services import lrclib_library
-from paroles.services.lrc_parser import parse_lrc
-from paroles.services.lrclib_library import LrclibLibrary, candidate_from_record
+from paroles.repositories import lrclib_library
+from paroles.repositories.lrc_parser import parse_lrc
+from paroles.repositories.lrclib_library import LrclibLibrary, candidate_from_record
 
 
 class LrcParserTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 
-from paroles.application.cover_loader import CoverLoader
-from paroles.application.ports import ServiceUnavailable
+from paroles.services.cover_loader import CoverLoader
+from paroles.services.ports import ServiceUnavailable
 from paroles.domain.album_cover import AlbumCover
 from paroles.domain.color_palette import Color, choose_palette
 from paroles.domain.image_brightness import measure_brightness

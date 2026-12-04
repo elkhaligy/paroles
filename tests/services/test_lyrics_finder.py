@@ -1,6 +1,6 @@
 import unittest
 
-from paroles.application.lyrics_finder import LyricsFinder
+from paroles.services.lyrics_finder import LyricsFinder
 from paroles.domain.lyrics import LyricLine, Lyrics
 from paroles.domain.song_matching import LyricsCandidate
 from paroles.domain.track import Track
