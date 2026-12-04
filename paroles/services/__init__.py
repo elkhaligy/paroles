@@ -1,1 +1,1 @@
-"""Adapters for everything outside the app: Spotify, LRCLIB, Google, the cache."""
+"""One class per outside service. Each fulfils an interface from application/ports.py."""

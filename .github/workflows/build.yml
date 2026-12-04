@@ -16,9 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: apt-get update && apt-get install -y --no-install-recommends make python3 xvfb xauth dbus
-      - run: make test
       - run: make deb
       - run: apt-get install -y --no-install-recommends ./dist/*.deb
+      - run: make test # needs the GTK libraries that the package installs
       - run: packaging/smoke.sh paroles
       - uses: actions/upload-artifact@v7
         with:

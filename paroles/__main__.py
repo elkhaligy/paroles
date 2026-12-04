@@ -1,5 +1,5 @@
 import sys
 
-from paroles.app import main
+from paroles.main import main
 
 sys.exit(main())

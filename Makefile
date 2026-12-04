@@ -3,7 +3,8 @@ VERSION = $(shell sed -n 's/^__version__ = "\(.*\)"/\1/p' paroles/__init__.py)
 PREFIX ?= /usr/local
 BIN     = $(PREFIX)/bin
 SHARE   = $(PREFIX)/share
-CODE    = $(wildcard paroles/*.py paroles/*/*.py paroles/*/*.css)
+CODE    = $(shell find paroles -name "*.py" -o -name "*.css")
+FOLDERS = $(shell find paroles -depth -type d -not -name __pycache__)
 FILL    = sed -e 's|@bindir@|$(BIN)|' -e 's|@pkgdatadir@|$(SHARE)/paroles|'
 
 .PHONY: run test install uninstall deb version
@@ -27,7 +28,7 @@ install:
 # Removes only the files that install created, then any folders left empty.
 uninstall:
 	for f in $(CODE); do rm -f "$(DESTDIR)$(SHARE)/paroles/$$f"; done
-	for d in paroles/core paroles/services paroles/ui paroles .; do \
+	for d in $(FOLDERS); do \
 		rmdir "$(DESTDIR)$(SHARE)/paroles/$$d" 2>/dev/null || true; done
 	rmdir "$(DESTDIR)$(SHARE)/paroles" 2>/dev/null || true
 	rm -f "$(DESTDIR)$(BIN)/paroles"
