@@ -12,7 +12,7 @@ Paroles shows the lyrics of the song playing in Spotify, in time with the music,
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-lightgrey.svg)
 ![GTK 4 and libadwaita](https://img.shields.io/badge/GTK%204-libadwaita-4a86cf.svg)
 
-[Install](#install) · [Use](#use) · [Questions](#questions) · [Privacy](#privacy) · [Development](#development)
+[Website](https://elkhaligy.github.io/paroles/) · [Install](#install) · [Use](#use) · [Questions](#questions) · [Privacy](#privacy) · [Development](#development)
 
 <img src="docs/screenshot.png" width="720" alt="Paroles showing French lyrics with English under each line, in front of the album cover">
 

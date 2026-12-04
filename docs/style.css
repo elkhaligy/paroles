@@ -1,0 +1,83 @@
+@font-face {
+  font-family: "Bricolage Grotesque"; src: url(fonts/bricolage-grotesque.woff2) format("woff2");
+  font-weight: 200 800; font-display: swap;
+}
+:root {
+  --blue: #24508f; --deep: #16335c; --coral: #ff8a7a; --mist: #e3ebf6; --sky: #b9cdea; --white: #fff;
+  font: 400 1.125rem/1.55 "Bricolage Grotesque", system-ui, sans-serif;
+  color: var(--deep); background: var(--mist); scroll-behavior: smooth;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, dl, dd, ol, figure, pre { margin: 0; padding: 0; }
+h1 { font-size: clamp(2.5rem, 5.2vw, 4.25rem); line-height: 1.02; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.wrap { width: min(100% - 3rem, 74rem); margin-inline: auto; }
+
+.page-progress { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+.page-progress path { fill: none; stroke: var(--coral); stroke-width: 4; stroke-dasharray: 0 2; }
+
+.hero { background: var(--blue); color: var(--white); padding-bottom: 15rem; }
+.bar { display: flex; align-items: center; gap: 1.75rem; padding-block: 1.5rem; }
+.bar a { text-decoration: none; }
+.bar a:hover { text-decoration: underline; }
+.brand { display: flex; align-items: center; gap: .6rem; margin-right: auto; font-weight: 700; font-size: 1.35rem; }
+.opening { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 5rem; padding-top: 4.5rem; align-items: start; }
+.claim p { margin: 1.5rem 0 2rem; max-width: 30rem; font-size: 1.25rem; line-height: 1.5; }
+.button { display: inline-block; padding: .8rem 1.5rem; border-radius: 999px; background: var(--coral); color: var(--deep); font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--white); }
+
+.demo-controls { display: flex; gap: .6rem; margin: 0 0 1rem .75rem; }
+.demo-controls button, .copy { padding: .4rem 1rem; border: 1.5px solid currentColor; border-radius: 999px; background: none; color: inherit; font-size: 1rem; }
+.demo-controls button:hover, .demo-controls [aria-pressed="true"] { background: var(--white); color: var(--blue); border-color: var(--white); }
+.lyrics { list-style: none; }
+.lyrics button { display: block; width: 100%; padding: .3rem .75rem .5rem; border: 0; border-radius: .75rem; background: none; color: var(--white); text-align: left; }
+.lyrics button:hover { background: rgb(255 255 255 / .1); }
+.original { display: block; font-size: clamp(1.6rem, 3.3vw, 2.5rem); line-height: 1.2; font-weight: 700; letter-spacing: -.015em; color: var(--sky); transform: scale(.7); transform-origin: left bottom; transition: transform .35s ease-out, color .35s ease-out; }
+.current .original { transform: none; color: var(--white); }
+.lyrics button:hover .original { color: var(--white); }
+.english { display: block; font-size: 1.1rem; line-height: 1.4; color: #ffc9c1; opacity: 0; transition: opacity .12s; }
+.lyrics button:hover .english, .lyrics button:focus-visible .english, .lyrics .revealed .english, .all-english .english { opacity: 1; }
+.hint { margin: 1rem 0 0 .75rem; color: var(--sky); font-size: 1rem; }
+
+.shot { margin-top: -11rem; }
+.shot img { display: block; width: 100%; max-width: 862px; height: auto; margin-inline: auto; clip-path: inset(2.5% 2.4% 3.2% 2.6% round 14px); }
+.shot figcaption { max-width: 862px; margin: .5rem auto 0; padding-inline: 1.4rem; }
+
+.ways, .know { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem 5rem; padding-block: 7rem; }
+.ways dl, .know dl { display: grid; gap: 2.25rem; }
+dt { font-size: 1.5rem; line-height: 1.25; font-weight: 700; margin-bottom: .35rem; }
+dd { max-width: 36rem; }
+.know dt { font-size: 1.25rem; }
+
+.install { background: var(--deep); color: var(--white); padding-block: 6rem; }
+.install p { max-width: 38rem; margin-top: 1rem; }
+.recipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin: 3rem 0 2.5rem; }
+pre { margin: 1rem 0; padding: 1.1rem 1.25rem; overflow-x: auto; background: var(--blue); border-radius: .5rem; font: .95rem/1.7 ui-monospace, "Ubuntu Mono", Menlo, Consolas, monospace; }
+code { font: inherit; }
+.copy:hover { background: var(--white); color: var(--deep); border-color: var(--white); }
+footer { padding-bottom: 4rem; font-size: 1rem; }
+footer p + p { margin-top: .5rem; }
+
+@media (max-width: 56rem) {
+  .opening, .ways, .know, .recipes { grid-template-columns: minmax(0, 1fr); }
+  .opening { gap: 3.5rem; padding-top: 2.5rem; }
+  .ways, .know { padding-block: 4.5rem; gap: 2rem; }
+  .hero { padding-bottom: 9rem; }
+  .shot { margin-top: -6rem; }
+  .install { padding-block: 4.5rem; }
+}
+@media (max-width: 30rem) {
+  .original { font-size: 1.3rem; transform: scale(.85); }
+  .demo-controls, .hint { margin-left: 0; }
+  .lyrics button { padding-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  .original, .english { transition: none; }
+}

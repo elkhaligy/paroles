@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paroles: learn a language from the songs you play</title>
+<meta name="description" content="A free Linux app that shows the lyrics of the song playing in Spotify, in time with the music, with an English translation under each line.">
+<meta name="theme-color" content="#24508f">
+<meta property="og:title" content="Paroles">
+<meta property="og:description" content="Spotify lyrics in time with the music, with English under each line. Free, for Linux.">
+<meta property="og:image" content="https://elkhaligy.github.io/paroles/screenshot.png">
+<meta property="og:url" content="https://elkhaligy.github.io/paroles/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="page-progress" aria-hidden="true"><path pathLength="1"/></svg>
+
+<header class="hero">
+  <nav class="wrap bar" aria-label="Main">
+    <a class="brand" href="#top"><svg width="34" height="30" viewBox="26 34 76 57" fill="none" stroke-linecap="round" stroke-width="11" aria-hidden="true"><path d="M32 40h44" stroke="#fff" opacity=".5"/><path d="M32 64h64" stroke="#fff"/><path d="M32 85h46" stroke="#ff8a7a" stroke-width="8"/></svg>Paroles</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/elkhaligy/paroles">GitHub</a>
+  </nav>
+
+  <div class="wrap opening" id="top">
+    <div class="claim">
+      <h1>Learn a language from the songs you play</h1>
+      <p>Paroles shows the lyrics of the song playing in Spotify, in time with the music, with English under each line. It’s free and made for Linux.</p>
+      <a class="button" href="#install">Install Paroles</a>
+    </div>
+
+    <section class="demo" aria-label="Try it with an invented song">
+      <div class="demo-controls">
+        <button type="button" id="english" aria-pressed="false">Show all English</button>
+        <button type="button" id="play">Play</button>
+      </div>
+      <ol class="lyrics" id="lyrics">
+        <li><button type="button"><span class="original" lang="fr">Je marche seul ce soir</span><span class="english">I walk alone tonight</span></button></li>
+        <li><button type="button"><span class="original" lang="fr">La ville dort sous la pluie</span><span class="english">The city sleeps under the rain</span></button></li>
+        <li><button type="button"><span class="original" lang="fr">Une lumière brille encore</span><span class="english">One light is still shining</span></button></li>
+        <li><button type="button"><span class="original" lang="fr">Le vent emporte tout</span><span class="english">The wind carries everything away</span></button></li>
+        <li><button type="button"><span class="original" lang="fr">On verra bien demain</span><span class="english">We’ll see tomorrow</span></button></li>
+      </ol>
+      <p class="hint">Point at a line or tap it to see the English. This song is invented and has no sound.</p>
+    </section>
+  </div>
+</header>
+
+<main>
+  <figure class="wrap shot">
+    <img src="screenshot.png" width="862" height="806" alt="The Paroles window: French lyrics with English under each line, in front of the album cover">
+    <figcaption>The window takes its colours from the album cover. The thin line around it shows how far the song is.</figcaption>
+  </figure>
+
+  <section class="wrap ways">
+    <h2>Three ways to use a song</h2>
+    <dl>
+      <div><dt>Guess first</dt><dd>The English stays hidden until you point at a line, so you can try to understand it yourself. One button keeps it visible when you’d rather read along.</dd></div>
+      <div><dt>Hear it again</dt><dd>Click a line and Spotify plays the song from there. Repeat the hard ones until you hear every word.</dd></div>
+      <div><dt>Just listen</dt><dd>The current line grows and the page follows the music. Songs you have opened before load from your computer.</dd></div>
+    </dl>
+  </section>
+
+  <section class="install" id="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <p>You need the Spotify desktop app. There is no login and no API key. There’s no ready-made download yet, so you build Paroles from its source code.</p>
+      <div class="recipes">
+        <div>
+          <h3>Debian 13, Ubuntu 25.04, or newer</h3>
+          <pre tabindex="0"><code>sudo apt install git make
+git clone https://github.com/elkhaligy/paroles.git
+cd paroles
+make deb
+sudo apt install ./dist/paroles_*_all.deb</code></pre>
+          <button type="button" class="copy">Copy commands</button>
+        </div>
+        <div>
+          <h3>Other distributions</h3>
+          <pre tabindex="0"><code>git clone https://github.com/elkhaligy/paroles.git
+cd paroles
+make install PREFIX="$HOME/.local"</code></pre>
+          <button type="button" class="copy">Copy commands</button>
+          <p>Install Git, Make, Python 3.11, PyGObject, GTK 4.16 and libadwaita 1.6 first, or newer versions of them.</p>
+        </div>
+      </div>
+      <p>Then play a song in Spotify and open Paroles from your app menu.</p>
+    </div>
+  </section>
+
+  <section class="wrap know">
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>Some songs have no lyrics</dt><dd>They come from <a href="https://lrclib.net">LRCLIB</a>, a free library filled by its users. You can add what’s missing.</dd></div>
+      <div><dt>The English is a hint</dt><dd>It comes from a free, unofficial Google Translate address. Slang and wordplay often come out too literal.</dd></div>
+      <div><dt>What leaves your computer</dt><dd>Song details go to LRCLIB and lyrics go to Google. Covers are downloaded from Spotify. There is no tracking, in the app or on this page.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Paroles is open source under the <a href="https://github.com/elkhaligy/paroles/blob/main/LICENSE">MIT licence</a>. Found a problem? <a href="https://github.com/elkhaligy/paroles/issues">Report it on GitHub</a>.</p>
+  <p>It is not affiliated with Spotify, LRCLIB or Google. Lyrics and album covers belong to their owners.</p>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>

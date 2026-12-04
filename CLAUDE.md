@@ -123,3 +123,4 @@ Readability comes first, for folders, files, classes, methods and variables.
 - Commit with the GitHub noreply address already set in this repo.
 - Do not create a release or push a `v*` tag unless asked: a tag publishes a release automatically.
 - The version lives in `paroles/__init__.py`. Add the same version to the metainfo file when releasing.
+- `docs/` is the website, served by GitHub Pages from `main`. It loads nothing from other sites. Its demo lyrics are invented. Keep its install commands the same as in `README.md`.
