@@ -12,25 +12,23 @@ No Spotify login or API key is needed.
 
 ## Install
 
-Paroles runs on Linux with the Spotify desktop app. Download a file from the [latest release](https://github.com/elkhaligy/paroles/releases/latest).
-
-**Ubuntu 25.04 or newer, Debian 13 or newer:** download the `.deb`, then run this in the download folder:
-
-```bash
-sudo apt install ./paroles_*_all.deb
-```
-
-**Other distributions:** set up [Flatpak and Flathub](https://flathub.org/setup), download the `.flatpak`, then run:
-
-```bash
-flatpak install ./paroles-*.flatpak
-```
-
-**From source:** you need Python 3.11, PyGObject, GTK 4.16 and libadwaita 1.6, or newer versions of them.
+Paroles runs on Linux with the Spotify desktop app. There is no release yet, so install it from source. You need Git, Make, Python 3.11, PyGObject, GTK 4.16 and libadwaita 1.6, or newer versions of them.
 
 ```bash
 git clone https://github.com/elkhaligy/paroles
 cd paroles
+```
+
+**Ubuntu 25.04 or newer, Debian 13 or newer:** build a package, which also installs what Paroles needs:
+
+```bash
+make deb
+sudo apt install ./dist/paroles_*_all.deb
+```
+
+**Other distributions:**
+
+```bash
 make install PREFIX="$HOME/.local"
 ```
 
@@ -51,9 +49,9 @@ make test   # run the tests
 make deb    # build dist/paroles_VERSION_all.deb
 ```
 
-| Folder | Holds | May import |
+| Folder | Holds | May import, besides its own files |
 | --- | --- | --- |
-| `paroles/core` | Song matching and the loading steps. No GTK, network or disk access. | nothing else |
+| `paroles/core` | Song matching and the loading steps. No GTK, network or disk access. | nothing |
 | `paroles/services` | Spotify, LRCLIB, Google Translate and the saved songs | `core` |
 | `paroles/ui` | The window and the lyrics view | `core` |
 | `paroles/app.py` | Puts the pieces together | everything |
